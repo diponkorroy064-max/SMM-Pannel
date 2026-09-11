@@ -1,5 +1,4 @@
 'use client';
-
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Button from './shared/Button';
@@ -65,8 +64,7 @@ export default function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
                         transition={{ duration: 0.3, ease: 'easeInOut' }}
-                        className="absolute top-full left-0 w-full bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-xl py-6 px-6 flex flex-col gap-5 md:hidden z-10"
-                    >
+                        className="absolute top-full left-0 w-full bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-xl py-6 px-6 flex flex-col gap-5 md:hidden z-10">
                         <nav className="flex flex-col gap-4">
                             {navLinks.map((link, index) => (
                                 <a

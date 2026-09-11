@@ -1,7 +1,10 @@
 # SSM Panel Landing Page
 
-A responsive landing page for an SMM (Social Media Marketing) panel
-built with **Next.js**, **React**, and **Tailwind CSS v4**.
+A modern, high-performance landing page section built with **Next.js (App Router)**, **Tailwind CSS**, and **Framer Motion**. It features interactive UI elements, smooth scroll animations, a dynamic numerical counter, and a custom central orbit animation with continuous clockwise rotating indicators.
+
+## 🔗 Live Demo
+
+**Live Site**: https://ssm-pannel.vercel.app
 
 ## Features
 
@@ -75,7 +78,7 @@ npm -v
 Clone the repository:
 
 ``` bash
-git clone <your-github-repository-url>
+git clone https://github.com/diponkorroy064-max/SMM-Pannel
 ```
 
 Enter the project:
@@ -129,8 +132,6 @@ Runs the production build.
 ``` bash
 npm run lint
 ```
-
-Runs ESLint.
 
 ## Tailwind CSS
 
@@ -345,6 +346,15 @@ git push origin main
 -   Improve SEO metadata
 -   Add Open Graph/social preview images
 -   Add analytics
+
+## 👤 Author
+
+| | Details |
+| :--- | :--- |
+| **Name** | Diponkor Roy |
+| **Role** | 💻 Full-Stack Web Developer |
+| **GitHub** | 🐙 [https://github.com/diponkorroy064-max](https://github.com/diponkorroy064-max) |
+| **LinkedIn** | 💼 [Diponkor Roy](https://www.linkedin.com/in/diponkorroy21010504) |
 
 ## License
 
