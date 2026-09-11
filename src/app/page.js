@@ -14,10 +14,11 @@ import WorkingProcess from "@/components/WorkingProcess";
 export default function Home() {
   return (
     <>
-      <Navbar />
-
       <main>
-        <Hero />
+        <div className="bg-linear-to-bl from-[#FF6B0040] via-[#F2E4E473] to-[#FF6B0040]">
+          <Navbar />
+          <Hero />
+        </div>
         <Stats />
         <Services />
         <WorkingProcess />

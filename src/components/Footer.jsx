@@ -69,14 +69,15 @@ export default function Footer() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.2 }}
-                className="max-w-7xl mx-auto rounded-t-3xl bg-gradient-to-b from-[#b84300] via-[#8f3200] to-[#5c1f00] text-white relative overflow-hidden pt-12 pb-6 px-6 sm:px-10 lg:px-12 shadow-2xl"
+                className="max-w-7xl mx-auto rounded-t-3xl bg-linear-to-b from-[#b84300] via-[#8f3200] to-[#5c1f00] text-white relative overflow-hidden pt-12 pb-6 px-6 sm:px-10 lg:px-12 shadow-2xl"
             >
+
                 {/* Repeating Geometric Triangle Pattern Background Overlay */}
                 <div
                     className="absolute inset-0 opacity-10 pointer-events-none mix-blend-overlay"
                     style={{
                         backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='1' fill-rule='evenodd'%3E%3Cpath d='M30 0L60 60H0Z'/%3E%3C/g%3E%3C/svg%3E")`,
-                        backgroundSize: '40px 40px',
+                        backgroundSize: '80px 80px',
                     }}
                 />
 
@@ -108,7 +109,7 @@ export default function Footer() {
                                     aria-label={social.label}
                                     whileHover={{ scale: 1.1, y: -2 }}
                                     whileTap={{ scale: 0.95 }}
-                                    className="w-9 h-9 rounded-lg bg-orange-950/40 border border-orange-400/30 flex items-center justify-center text-orange-200 hover:text-white hover:bg-orange-600 hover:border-orange-500 transition-all duration-200 text-sm shadow-sm"
+                                    className="w-9 h-9 rounded-lg bg-orange-950/40 border border-gray-100 flex items-center justify-center text-orange-200 hover:text-white hover:bg-orange-600 hover:border-orange-500 transition-all duration-200 text-sm shadow-sm"
                                 >
                                     {social.icon}
                                 </motion.a>

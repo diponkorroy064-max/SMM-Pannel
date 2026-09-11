@@ -1,5 +1,4 @@
 'use client';
-
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import {
@@ -11,39 +10,28 @@ import {
 } from 'react-icons/fa';
 import { SiBinance, SiSepa } from 'react-icons/si';
 
-// Payment gateways data with positions along the arc
 const paymentMethods = [
-    { id: 'paypal', name: 'PayPal', icon: <FaPaypal className="text-[#003087] text-xl" /> },
-    { id: 'gpay', name: 'Google Pay', icon: <FaGooglePay className="text-[#4285F4] text-2xl" /> },
-    { id: 'sepa', name: 'SEPA', icon: <SiSepa className="text-[#003399] text-xl" /> },
-    { id: 'visa', name: 'Visa', icon: <FaCcVisa className="text-[#1A1F71] text-2xl" /> },
-    { id: 'mastercard', name: 'Mastercard', icon: <FaCcMastercard className="text-[#EB001B] text-2xl" /> },
-    { id: 'crypto', name: 'Crypto', icon: <SiBinance className="text-[#F0B90B] text-xl" /> },
-    { id: 'applepay', name: 'Apple Pay', icon: <FaApplePay className="text-black text-2xl" /> },
+    { id: 'paypal', name: 'PayPal', icon: <FaPaypal className="text-[#003087] text-2xl" /> },
+    { id: 'gpay', name: 'Google Pay', icon: <FaGooglePay className="text-[#4285F4] text-3xl" /> },
+    { id: 'sepa', name: 'SEPA', icon: <SiSepa className="text-[#003399] text-2xl" /> },
+    { id: 'visa', name: 'Visa', icon: <FaCcVisa className="text-[#1A1F71] text-3xl" /> },
+    { id: 'mastercard', name: 'Mastercard', icon: <FaCcMastercard className="text-[#EB001B] text-3xl" /> },
+    { id: 'crypto', name: 'Crypto', icon: <SiBinance className="text-[#F0B90B] text-2xl" /> },
+    { id: 'applepay', name: 'Apple Pay', icon: <FaApplePay className="text-black text-3xl" /> },
 ];
 
-// Animation Variants
 const headerVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: {
         opacity: 1,
         y: 0,
-        transition: { duration: 0.6, staggerChildren: 0.15 },
+        transition: { duration: 0.6, staggerChildren: 0.12 },
     },
 };
 
 const badgeVariants = {
     hidden: { opacity: 0, y: 10 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
-};
-
-const arcContainerVariants = {
-    hidden: { opacity: 0, scale: 0.85 },
-    visible: {
-        opacity: 1,
-        scale: 1,
-        transition: { duration: 0.7, ease: 'easeOut' },
-    },
 };
 
 const logoBadgeVariants = {
@@ -53,37 +41,40 @@ const logoBadgeVariants = {
         scale: 1,
         transition: {
             type: 'spring',
-            stiffness: 260,
-            damping: 20,
-            delay: 0.3 + i * 0.1,
+            stiffness: 240,
+            damping: 18,
+            delay: 0.2 + i * 0.08,
         },
     }),
 };
 
+
 export default function PaymentMethods() {
     return (
-        <section className="relative w-full py-20 px-6 bg-white overflow-hidden flex flex-col items-center justify-between min-h-[650px]">
+        <section className="relative w-full py-10 px-4 sm:px-6 bg-white overflow-hidden flex flex-col items-center justify-between min-h-175 select-none">
 
-            {/* 1. Header Content */}
+            {/* 1. Header Section */}
             <motion.div
                 variants={headerVariants}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.3 }}
-                className="flex flex-col items-center text-center z-10 max-w-3xl mx-auto"
-            >
-                {/* Badge */}
-                <motion.span
-                    variants={badgeVariants}
-                    className="text-xs font-semibold text-orange-500 uppercase tracking-widest bg-orange-100/60 px-3 py-1 rounded-full border border-orange-200/60 mb-3"
-                >
-                    Payment Methods
-                </motion.span>
+                className="flex flex-col items-center text-center z-20 max-w-3xl mx-auto">
+                {/* Badge Indicator with Line */}
+                <motion.div variants={badgeVariants} className="inline-flex flex-col items-center mb-2">
+                    <span className="text-xs font-bold uppercase tracking-widest text-orange-500">
+                        Payment Methods
+                    </span>
+                    <div className="flex items-center gap-1 mt-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
+                        <span className="w-8 h-0.5 bg-orange-500" />
+                    </div>
+                </motion.div>
 
                 {/* Heading */}
                 <motion.h2
                     variants={badgeVariants}
-                    className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4"
+                    className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4"
                 >
                     Multiple Payment <span className="text-orange-500">Methods</span>
                 </motion.h2>
@@ -91,53 +82,59 @@ export default function PaymentMethods() {
                 {/* Subtitle */}
                 <motion.p
                     variants={badgeVariants}
-                    className="text-gray-500 text-xs md:text-sm max-w-2xl leading-relaxed"
+                    className="text-slate-500 text-xs sm:text-sm max-w-7xl leading-relaxed"
                 >
                     We accept Visa, Mastercard, American Express, Bkash, Nagad, Rocket, and more, so you are never stuck at checkout. Deposits are instant, and you can start with as little as $1, which means there is no reason to wait before placing your first order.
                 </motion.p>
             </motion.div>
 
-            {/* 2. World Map & Arc Payment Badges Container */}
-            <motion.div
-                variants={arcContainerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                className="relative w-full max-w-4xl h-72 md:h-96 my-8 flex items-center justify-center"
-            >
-                {/* Faint Orange World Map Overlay */}
-                <div className="absolute inset-0 opacity-25 pointer-events-none flex items-center justify-center">
+            {/* 2. World Map & Arc Container */}
+            <div className="relative w-full max-w-5xl h-85 sm:h-100 my-6 flex items-end justify-center z-10">
+
+                {/* Faint Orange World Map */}
+                <div className="absolute inset-0 opacity-40 pointer-events-none flex items-center justify-center">
                     <Image
-                        src="/images/world-map.png" // Replace with your exported world map PNG from Figma
+                        src="/images/world-map.png"
                         alt="World Map Background"
                         fill
                         className="object-contain"
+                        priority
                     />
                 </div>
 
-                {/* Concentric Semi-Circle Arcs */}
-                <div className="absolute bottom-0 w-[300px] h-[150px] sm:w-[480px] sm:h-[240px] md:w-[640px] md:h-[320px] rounded-t-full border-t-2 border-orange-200/60 pointer-events-none" />
-                <div className="absolute bottom-0 w-[220px] h-[110px] sm:w-[360px] sm:h-[180px] md:w-[480px] md:h-[240px] rounded-t-full border-t-2 border-orange-100/80 pointer-events-none" />
+                {/* Outer Semi-Circle Arc Highlight Fill */}
+                <div className="absolute bottom-0 w-85 h-42.5 sm:w-145 sm:h-72.5 md:w-180 md:h-90 rounded-t-full bg-linear-to-t from-orange-500/10 via-orange-300/5 to-transparent border-t border-orange-200/80 pointer-events-none" />
 
-                {/* Payment Icons Placed on Arc (Responsive Grid on Mobile, Arc Layout on Desktop) */}
-                <div className="hidden md:flex absolute bottom-0 w-[640px] h-[320px] items-center justify-center">
+                {/* Inner Semi-Circle Arc Border Line */}
+                <div className="absolute bottom-0 w-60 h-30 sm:w-105 sm:h-52.5 md:w-130 md:h-65 rounded-t-full border-t border-orange-200/50 pointer-events-none" />
+
+                {/* Desktop Radial Arc Alignment */}
+                <div className="hidden sm:block absolute bottom-0 w-[720px] h-[360px]">
                     {paymentMethods.map((method, index) => {
-                        // Calculate semi-circle angle (from 180° to 0°)
-                        const angle = 180 - (index * 180) / (paymentMethods.length - 1);
-                        const radius = 280; // Distance from bottom-center
-                        const x = radius * Math.cos((angle * Math.PI) / 180);
-                        const y = -radius * Math.sin((angle * Math.PI) / 180);
+                        // Precise positioning along 180° semi-circle
+                        const total = paymentMethods.length;
+                        const angle = 180 - (index * 180) / (total - 1); // 180 deg to 0 deg
+                        const radius = 300; // Radius matching outer arc
+                        const angleInRad = (angle * Math.PI) / 180;
+
+                        // X and Y offsets from bottom-center anchor
+                        const x = radius * Math.cos(angleInRad);
+                        const y = -radius * Math.sin(angleInRad);
 
                         return (
                             <motion.div
                                 key={method.id}
                                 custom={index}
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true }}
                                 variants={logoBadgeVariants}
-                                whileHover={{ scale: 1.15, y: y - 5 }}
+                                whileHover={{ scale: 1.18, y: y - 6 }}
                                 style={{
-                                    transform: `translate(${x}px, ${y}px)`,
+                                    left: `calc(50% + ${x}px - 28px)`,
+                                    top: `calc(100% + ${y}px - 28px)`,
                                 }}
-                                className="absolute w-14 h-14 rounded-full bg-white shadow-xl shadow-orange-500/10 border border-orange-100 flex items-center justify-center cursor-pointer transition-shadow hover:shadow-2xl"
+                                className="absolute w-14 h-14 rounded-full bg-white border border-slate-100 shadow-[0_10px_25px_rgba(0,0,0,0.08)] flex items-center justify-center cursor-pointer transition-shadow hover:shadow-[0_15px_30px_rgba(255,122,0,0.2)]"
                             >
                                 {method.icon}
                             </motion.div>
@@ -145,32 +142,41 @@ export default function PaymentMethods() {
                     })}
                 </div>
 
-                {/* Fallback Grid for Mobile Devices */}
-                <div className="flex md:hidden flex-wrap items-center justify-center gap-4 z-10 px-4">
+                {/* Mobile Responsive Grid Fallback */}
+                <div className="flex sm:hidden flex-wrap items-center justify-center gap-3 z-20 pb-4">
                     {paymentMethods.map((method, index) => (
                         <motion.div
                             key={method.id}
                             custom={index}
+                            initial="hidden"
+                            whileInView="visible"
+                            viewport={{ once: true }}
                             variants={logoBadgeVariants}
-                            whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.95 }}
-                            className="w-12 h-12 rounded-full bg-white shadow-md border border-orange-100 flex items-center justify-center cursor-pointer"
+                            className="w-12 h-12 rounded-full bg-white border border-slate-100 shadow-md flex items-center justify-center cursor-pointer"
                         >
                             {method.icon}
                         </motion.div>
                     ))}
                 </div>
-            </motion.div>
 
-            {/* 3. Faint Background Watermark Text */}
+            </div>
+
+            {/* 3. Watermark Text at Bottom */}
             <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 0.08, y: 0 }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                className="w-full text-center pointer-events-none select-none mt-auto"
+                transition={{ duration: 0.8, delay: 0.4 }}
+                className="w-full text-center pointer-events-none select-none z-0 mt-auto"
             >
-                <span className="text-4xl sm:text-6xl md:text-8xl font-black tracking-widest text-orange-500 uppercase block whitespace-nowrap">
+                <span
+                    className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-wider block whitespace-nowrap"
+                    style={{
+                        color: 'rgba(255, 122, 0, 0.07)',
+                        fontFamily: 'system-ui, -apple-system, sans-serif'
+                    }}
+                >
                     MULTIPLE PAYMENTS
                 </span>
             </motion.div>
@@ -178,5 +184,3 @@ export default function PaymentMethods() {
         </section>
     );
 }
-
-

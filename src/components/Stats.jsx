@@ -1,35 +1,73 @@
 'use client';
 
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { motion, useInView, useSpring, useTransform } from 'framer-motion';
+import { useRef, useEffect } from 'react';
 
 const statsData = [
     {
         id: 1,
-        value: '321,879',
+        value: 321879,
+        prefix: '',
+        suffix: '',
+        formatComma: true,
         label: 'Order Processed',
-        icon: '/stats/stat-orders.png', // Replace with your Figma icon asset path
+        icon: '/stats/stat-orders.png',
     },
     {
         id: 2,
-        value: '6,245',
+        value: 6245,
+        prefix: '',
+        suffix: '',
+        formatComma: true,
         label: 'Available Services',
-        icon: '/stats/stat-services.png', // Replace with your Figma icon asset path
+        icon: '/stats/stat-services.png',
     },
     {
         id: 3,
-        value: '8,552',
+        value: 8552,
+        prefix: '',
+        suffix: '',
+        formatComma: true,
         label: 'Registered User',
-        icon: '/stats/stat-users.png', // Replace with your Figma icon asset path
+        icon: '/stats/stat-users.png',
     },
     {
         id: 4,
-        value: '#1',
+        value: 1,
+        prefix: '#',
+        suffix: '',
+        formatComma: false,
         label: 'Regional Rank',
-        icon: '/stats/stat-rank.png', // Replace with your Figma icon asset path
+        icon: '/stats/stat-rank.png',
     },
 ];
 
+// Animated Number Counter Component
+function AnimatedCounter({ value, prefix = '', suffix = '', formatComma = true }) {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: true, margin: '-50px' });
+
+    const spring = useSpring(0, {
+        mass: 0.8,
+        stiffness: 75,
+        damping: 15,
+    });
+
+    const displayValue = useTransform(spring, (current) => {
+        const rounded = Math.round(current);
+        const formatted = formatComma ? rounded.toLocaleString() : rounded.toString();
+        return `${prefix}${formatted}${suffix}`;
+    });
+
+    useEffect(() => {
+        if (isInView) {
+            spring.set(value);
+        }
+    }, [isInView, spring, value]);
+
+    return <motion.span ref={ref}>{displayValue}</motion.span>;
+}
 
 const containerVariants = {
     hidden: { opacity: 0 },
@@ -52,7 +90,7 @@ const cardVariants = {
 
 export default function Stats() {
     return (
-        <section className="w-full py-12 px-6 bg-slate-50/50">
+        <section className="w-full py-12 px-6 bg-slate-100">
             <motion.div
                 variants={containerVariants}
                 initial="hidden"
@@ -78,9 +116,14 @@ export default function Stats() {
                             />
                         </div>
 
-                        {/* Stat Value */}
+                        {/* Stat Value with Counting Animation */}
                         <h3 className="text-3xl font-extrabold text-gray-900 tracking-tight mb-2">
-                            {stat.value}
+                            <AnimatedCounter
+                                value={stat.value}
+                                prefix={stat.prefix}
+                                suffix={stat.suffix}
+                                formatComma={stat.formatComma}
+                            />
                         </h3>
 
                         {/* Stat Label */}

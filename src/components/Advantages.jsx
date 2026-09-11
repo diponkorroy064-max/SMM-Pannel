@@ -1,5 +1,4 @@
 'use client';
-
 import { motion } from 'framer-motion';
 import { FaLock, FaRobot, FaChartLine, FaTrophy } from 'react-icons/fa';
 
@@ -43,7 +42,8 @@ const advantagesData = [
     },
 ];
 
-// Animation Variants
+
+// Animation Variants---
 const headerVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: {
@@ -69,14 +69,15 @@ const cardVariants = {
     visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
 };
 
+
 export default function Advantages() {
     return (
         <section className="relative w-full py-20 px-6 bg-white overflow-hidden">
             {/* Top Left Wavy Background Shape */}
-            <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-orange-200/40 via-amber-100/30 to-transparent rounded-full blur-3xl -translate-x-1/3 -translate-y-1/3 pointer-events-none" />
+            <div className="absolute top-0 left-0 w-125 h-125 bg-linear-to-br from-orange-400 via-amber-100 to-transparent rounded-full blur-3xl -translate-x-1/3 -translate-y-1/3 pointer-events-none" />
 
             {/* Bottom Right Wavy Background Shape */}
-            <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-gradient-to-tl from-orange-300/30 via-amber-100/20 to-transparent rounded-full blur-3xl translate-x-1/4 translate-y-1/4 pointer-events-none" />
+            <div className="absolute bottom-0 right-0 w-125 h-125 bg-linear-to-tl from-orange-400 via-amber-100 to-transparent rounded-full blur-3xl translate-x-1/4 translate-y-1/4 pointer-events-none"/>
 
             <div className="max-w-6xl mx-auto flex flex-col items-center relative z-10">
 

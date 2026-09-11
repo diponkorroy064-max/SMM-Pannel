@@ -1,5 +1,4 @@
 'use client';
-
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -108,7 +107,7 @@ export default function Services() {
 
     return (
         <section className="w-full py-16 px-6 bg-slate-50/30 overflow-hidden">
-            <div className="max-w-7xl mx-auto flex flex-col items-center">
+            <div className="max-w-360 mx-auto flex flex-col items-center">
 
                 {/* Animated Header Group */}
                 <motion.div
@@ -116,8 +115,7 @@ export default function Services() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.3 }}
-                    className="flex flex-col items-center text-center"
-                >
+                    className="flex flex-col items-center text-center">
                     {/* Top Badge */}
                     <motion.span
                         variants={headerItemVariants}
@@ -129,7 +127,7 @@ export default function Services() {
                     {/* Section Heading */}
                     <motion.h2
                         variants={headerItemVariants}
-                        className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3"
+                        className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-3"
                     >
                         Powerful <span className="text-orange-500">SMM Services</span> for Fast Growth
                     </motion.h2>
@@ -137,9 +135,9 @@ export default function Services() {
                     {/* Subtitle */}
                     <motion.p
                         variants={headerItemVariants}
-                        className="text-gray-500 text-sm md:text-base max-w-2xl mb-10 leading-relaxed"
+                        className="text-gray-500 text-sm md:text-base max-w-5xl mb-10 leading-relaxed"
                     >
-                        Explore our comprehensive range of social media marketing services designed to help you grow your presence across all major platforms. From Facebook to TikTok, we've got you covered.
+                        Explore our comprehensive range of social media marketing services designed to help you grow your presence across all major platforms. From Facebook to TikTok, we&apos;ve got you covered.
                     </motion.p>
                 </motion.div>
 
@@ -161,7 +159,7 @@ export default function Services() {
                                 whileTap={{ scale: 0.96 }}
                                 onClick={() => setActiveTab(platform.id)}
                                 className={`relative flex items-center justify-center gap-2.5 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium transition-colors duration-200 border cursor-pointer ${isActive
-                                        ? 'bg-gradient-to-r from-orange-500 to-amber-600 text-white border-amber-500 shadow-md shadow-orange-500/20'
+                                        ? 'bg-linear-to-r from-orange-500 to-amber-600 text-white border-amber-500 shadow-md shadow-orange-500/20'
                                         : 'bg-white/80 hover:bg-white text-gray-700 border-orange-100/80 hover:border-orange-300'
                                     }`}
                             >
@@ -196,7 +194,7 @@ export default function Services() {
                                 initial={{ opacity: 0, scale: 0.95 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ duration: 0.4 }}
-                                className="w-full lg:w-1/2 aspect-[4/3] relative rounded-2xl overflow-hidden bg-gradient-to-b from-amber-50 via-orange-50 to-orange-100/60 flex items-center justify-center"
+                                className="w-full lg:w-1/2 aspect-4/3 relative rounded-2xl overflow-hidden bg-linear-to-b from-amber-50 via-orange-50 to-orange-100/60 flex items-center justify-center"
                             >
                                 <Image
                                     src={activeContent.image}
@@ -241,7 +239,7 @@ export default function Services() {
                                         >
                                             <motion.span
                                                 whileHover={{ rotate: 12, scale: 1.1 }}
-                                                className="w-6 h-6 rounded-md bg-gradient-to-r from-orange-500 to-amber-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm"
+                                                className="w-6 h-6 rounded-md bg-linear-to-r from-orange-500 to-amber-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm"
                                             >
                                                 {item.id}
                                             </motion.span>

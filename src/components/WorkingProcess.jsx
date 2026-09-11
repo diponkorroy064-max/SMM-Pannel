@@ -54,7 +54,7 @@ const cardVariants = {
 
 export default function WorkingProcess() {
     return (
-        <section className="relative w-full py-20 px-6 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-amber-50/50 via-orange-50/20 to-slate-50 overflow-hidden">
+        <section className="relative w-full py-20 px-6 bg-[radial-gradient(ellipse_at_top_left,#FFC7AC_0%,transparent_50%),radial-gradient(ellipse_at_bottom_right,#FFC7AC_0%,transparent_50%)] bg-white overflow-hidden">
             <div className="max-w-6xl mx-auto flex flex-col items-center relative">
 
                 {/* Header Section */}
@@ -63,7 +63,7 @@ export default function WorkingProcess() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.3 }}
-                    className="flex flex-col items-center text-center mb-16"
+                    className="flex flex-col items-center text-center mb-10"
                 >
                     {/* Badge */}
                     <span className="text-xs font-semibold text-orange-500 uppercase tracking-widest bg-orange-100/60 px-3 py-1 rounded-full border border-orange-200/60 mb-3">
@@ -76,7 +76,7 @@ export default function WorkingProcess() {
                     </h2>
 
                     {/* Subtitle */}
-                    <p className="text-gray-500 text-sm md:text-base max-w-xl leading-relaxed">
+                    <p className="text-gray-500 text-sm md:text-base max-w-5xl leading-relaxed">
                         A simple and efficient process designed to deliver fast and reliable results. Just place your order, and our system will handle the rest to help grow your social media presence smoothly.
                     </p>
                 </motion.div>
@@ -84,15 +84,33 @@ export default function WorkingProcess() {
                 {/* 2x2 Steps Grid Container */}
                 <div className="relative w-full grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
 
-                    {/* Central Logo Circle (Visible on medium+ screens) */}
+                    {/* Central Logo Circle with Orbiting Dots (Visible on medium+ screens) */}
                     <motion.div
                         initial={{ scale: 0, opacity: 0 }}
                         whileInView={{ scale: 1, opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.6, delay: 0.4 }}
-                        className="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-24 h-24 rounded-full bg-orange-100/70 border border-orange-200 shadow-lg backdrop-blur-md items-center justify-center"
+                        className="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-28 h-28 rounded-full bg-orange-100/70 border border-orange-200 shadow-lg backdrop-blur-md items-center justify-center"
                     >
-                        <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center text-white font-black text-2xl shadow-md">
+                        {/* Continuous Clockwise Rotating Wrapper with Track Shadow */}
+                        <motion.div
+                            animate={{ rotate: 360 }}
+                            transition={{
+                                repeat: Infinity,
+                                duration: 8,
+                                ease: 'linear',
+                            }}
+                            className="absolute inset-0 w-full h-full rounded-full border border-dashed border-orange-300/60 drop-shadow-[0_0_10px_rgba(249,115,22,0.35)]"
+                        >
+                            {/* Dot 1 - Top Orbit Position */}
+                            <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-orange-500 border border-white" />
+
+                            {/* Dot 2 - Bottom Orbit Position */}
+                            <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-orange-500 border border-white" />
+                        </motion.div>
+
+                        {/* Central H Badge */}
+                        <div className="w-14 h-14 rounded-full bg-linear-to-tr from-orange-600 to-amber-500 flex items-center justify-center text-white font-black text-2xl shadow-md z-10">
                             H
                         </div>
                     </motion.div>
