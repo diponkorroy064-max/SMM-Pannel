@@ -102,7 +102,7 @@ export default function SocialGrowthBD() {
                             className="bg-white rounded-3xl p-5 border border-orange-200/80 shadow-xl shadow-orange-500/5 flex flex-col items-center transition-all duration-300 hover:shadow-2xl hover:shadow-orange-500/10"
                         >
                             {/* Timeline Gradient Header Pill */}
-                            <div className="w-full bg-gradient-to-r from-orange-400 to-amber-700 text-white font-medium text-xs md:text-sm py-2 px-4 rounded-xl text-center shadow-md shadow-orange-500/20 mb-6">
+                            <div className="w-full bg-linear-to-r from-orange-400 to-amber-700 text-white font-medium text-xs md:text-sm py-2 px-4 rounded-xl text-center shadow-md shadow-orange-500/20 mb-6">
                                 {phase.timeline}
                             </div>
 
@@ -110,7 +110,7 @@ export default function SocialGrowthBD() {
                             <div className="w-full flex flex-col gap-4 relative">
 
                                 {/* Vertical Dashed Line Connector Behind Nodes */}
-                                <div className="absolute left-[29px] top-6 bottom-6 w-[1px] border-l-2 border-dashed border-orange-300/60 z-0" />
+                                <div className="absolute left-7.25 top-6 bottom-6 w-px border-l-2 border-dashed border-orange-300/60 z-0" />
 
                                 {/* 01 What You Do */}
                                 <div className="relative z-10 bg-slate-50/80 rounded-2xl p-4 border border-gray-100 flex flex-col gap-2">

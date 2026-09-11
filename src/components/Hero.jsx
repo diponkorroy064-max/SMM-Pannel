@@ -1,5 +1,4 @@
 'use client';
-
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Button from './shared/Button';
@@ -11,6 +10,7 @@ import {
     FaTelegramPlane,
     FaTiktok
 } from 'react-icons/fa';
+
 
 export default function Hero() {
     const containerVariants = {
@@ -41,14 +41,14 @@ export default function Hero() {
     
     return (
         <section className="relative w-full min-h-screen overflow-hidden">
-            <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col lg:flex-row items-center justify-between gap-12">
+            <div className="max-w-[1920px] mx-auto px-8 py-10 flex flex-col lg:flex-row items-center justify-between gap-12">
 
                 {/* Left Content */}
                 <motion.div
                     variants={containerVariants}
                     initial="hidden"
                     animate="visible"
-                    className="w-full lg:w-1/2 flex flex-col items-start gap-6"
+                    className="w-full lg:w-1/2 flex flex-col items-start gap-5"
                 >
                     {/* Rating Badge */}
                     <motion.div variants={itemVariants} className="flex items-center gap-2 bg-white/70 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-orange-100 shadow-sm">
@@ -60,9 +60,9 @@ export default function Hero() {
                     </motion.div>
 
                     {/* Heading */}
-                    <motion.h1 variants={itemVariants} className="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">
+                    <motion.h1 variants={itemVariants} className="text-3xl md:text-5xl font-extrabold text-gray-900 leading-tight">
                         <span className="text-orange-500 block mb-2">Best SMM Panel</span>
-                        in Bangladesh – <span className="text-gray-900">Fast, Safe & Growth in Social Media.</span>
+                        in Bangladesh – <span className="text-gray-900"><span className="text-orange-500">Fast</span>, <span className="text-orange-500">Safe</span> & Growth in Social Media.</span>
                     </motion.h1>
 
                     {/* Description */}
@@ -86,8 +86,7 @@ export default function Hero() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.7, delay: 0.3 }}
-                    className="w-full lg:w-1/2 flex items-center justify-center"
-                >
+                    className="w-full lg:w-1/2 flex items-center justify-center">
                     {/* Main Image Container */}
                     <div className="relative w-full max-w-lg aspect-square flex items-center justify-center">
                         <Image

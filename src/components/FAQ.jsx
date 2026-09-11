@@ -104,7 +104,7 @@ export default function FAQ() {
                 <div
                     onClick={() => toggleFaq(faq.id)}
                     className={`cursor-pointer rounded-2xl p-5 border transition-all duration-300 relative overflow-hidden ${isOpen
-                            ? 'bg-gradient-to-r from-orange-500 to-amber-600 border-orange-500 text-white shadow-lg shadow-orange-500/20'
+                            ? 'bg-linear-to-r from-orange-500 to-amber-600 border-orange-500 text-white shadow-lg shadow-orange-500/20'
                             : 'bg-slate-50/90 hover:bg-slate-100 border-orange-200/60 hover:border-orange-300 text-gray-800'
                         }`}
                 >

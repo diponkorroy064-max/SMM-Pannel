@@ -109,7 +109,7 @@ export default function PaymentMethods() {
                 <div className="absolute bottom-0 w-60 h-30 sm:w-105 sm:h-52.5 md:w-130 md:h-65 rounded-t-full border-t border-orange-200/50 pointer-events-none" />
 
                 {/* Desktop Radial Arc Alignment */}
-                <div className="hidden sm:block absolute bottom-0 w-[720px] h-[360px]">
+                <div className="hidden sm:block absolute bottom-0 w-180 h-90">
                     {paymentMethods.map((method, index) => {
                         // Precise positioning along 180° semi-circle
                         const total = paymentMethods.length;

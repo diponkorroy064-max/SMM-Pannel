@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import Button from './shared/Button';
 
 // Animation Variants
 const containerVariants = {
@@ -75,25 +76,9 @@ export default function CtaBanner() {
                         </motion.p>
 
                         {/* Action Buttons */}
-                        <motion.div
-                            variants={itemVariants}
-                            className="flex flex-wrap items-center gap-4 pt-2"
-                        >
-                            <motion.button
-                                whileHover={{ scale: 1.04, y: -2 }}
-                                whileTap={{ scale: 0.96 }}
-                                className="px-6 py-3 rounded-xl border border-orange-300 bg-white text-orange-500 font-semibold text-xs sm:text-sm hover:bg-orange-50 transition-colors shadow-sm"
-                            >
-                                See All Services
-                            </motion.button>
-
-                            <motion.button
-                                whileHover={{ scale: 1.04, y: -2 }}
-                                whileTap={{ scale: 0.96 }}
-                                className="px-7 py-3 rounded-xl bg-linear-to-r from-orange-500 to-amber-700 text-white font-semibold text-xs sm:text-sm hover:from-orange-600 hover:to-amber-800 transition-all shadow-md shadow-orange-500/20"
-                            >
-                                Create Free Account
-                            </motion.button>
+                        <motion.div className="flex flex-wrap items-center gap-4 pt-2">
+                            <Button variant='outline'>See All Services</Button>
+                            <Button variant='primary'>Create Free Account</Button>
                         </motion.div>
                     </div>
 

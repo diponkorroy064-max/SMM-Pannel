@@ -178,8 +178,7 @@ export default function Services() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.6 }}
-                    className="w-full bg-white rounded-3xl p-6 md:p-10 border border-orange-200/80 shadow-xl shadow-orange-500/5"
-                >
+                    className="w-full bg-white rounded-3xl p-6 md:p-10 border border-orange-200/80 shadow-xl shadow-orange-500/5">
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={activeTab}
@@ -194,7 +193,7 @@ export default function Services() {
                                 initial={{ opacity: 0, scale: 0.95 }}
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ duration: 0.4 }}
-                                className="w-full lg:w-1/2 aspect-4/3 relative rounded-2xl overflow-hidden bg-linear-to-b from-amber-50 via-orange-50 to-orange-100/60 flex items-center justify-center"
+                                className="w-full lg:w-1/2 aspect-4/3 relative rounded-2xl overflow-hidden bg-linear-to-b from-amber-50 via-orange-50 to-orange-300 flex items-center justify-center"
                             >
                                 <Image
                                     src={activeContent.image}

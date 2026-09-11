@@ -11,6 +11,7 @@ import {
     FaMapMarkerAlt,
 } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
+import Image from 'next/image';
 
 const quickLinks = [
     { name: 'Home', href: '/' },
@@ -72,7 +73,7 @@ export default function Footer() {
                 className="max-w-7xl mx-auto rounded-t-3xl bg-linear-to-b from-[#b84300] via-[#8f3200] to-[#5c1f00] text-white relative overflow-hidden pt-12 pb-6 px-6 sm:px-10 lg:px-12 shadow-2xl"
             >
 
-                {/* Repeating Geometric Triangle Pattern Background Overlay */}
+                {/* Geometric Triangle */}
                 <div
                     className="absolute inset-0 opacity-10 pointer-events-none mix-blend-overlay"
                     style={{
@@ -88,9 +89,7 @@ export default function Footer() {
                     <motion.div variants={columnVariants} className="lg:col-span-4 flex flex-col items-start gap-5">
                         {/* Logo Box */}
                         <div className="bg-white rounded-xl px-8 py-2.5 shadow-md flex items-center justify-center">
-                            <span className="text-orange-600 font-extrabold text-xl tracking-wider uppercase">
-                                LOGO
-                            </span>
+                            <Image width={100} height={100} src={'/images/logo.png'} alt='logo' />
                         </div>
 
                         {/* Description */}
